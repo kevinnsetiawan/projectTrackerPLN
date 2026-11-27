@@ -112,6 +112,8 @@ Push ke `main` menjalankan CI. Setelah semua pemeriksaan lulus, workflow memajuk
 
 Panduan operasional ada di [docs/self-host.md](docs/self-host.md). Untuk server sendiri, serve `dist/` melalui nginx dan proxy `/api/` ke Express; matikan buffering pada stream SSE. Gunakan HTTPS, simpan rahasia di environment server, dan uji restore backup sebelum perubahan data produksi.
 
+Untuk server Ubuntu baru tanpa Docker, gunakan paket instalasi native di [deploy/ubuntu/README.md](deploy/ubuntu/README.md) (Node + systemd + PostgreSQL + Nginx + Let's Encrypt, termasuk skrip update dan backup).
+
 Konfigurasi lama `vercel.json` tetap tersedia sebagai referensi alternatif, bukan jalur deploy produksi. Jangan memakai PGlite in-memory sebagai penyimpanan produksi multi-instance.
 
 © PT PLN (Persero) — PLN Pro-Track

@@ -14,6 +14,13 @@ if (process.env.NODE_ENV === 'production' && !process.env.READ_AUTH) {
 }
 
 const port = process.env.PORT || 4000;
-http.createServer(app).listen(port, () => {
-  console.log(`API running at http://localhost:${port}`);
-});
+// HOST opsional: pada instalasi native di belakang nginx, set HOST=127.0.0.1
+// agar port API tidak terbuka ke jaringan. Tanpa HOST perilaku lama dipertahankan
+// (semua interface) supaya container/Vercel tetap bisa menjangkau port 4000.
+const host = (process.env.HOST || '').trim() || null;
+const server = http.createServer(app);
+const onListen = () => {
+  console.log(`API running at http://${host || '0.0.0.0'}:${port}`);
+};
+if (host) server.listen(port, host, onListen);
+else server.listen(port, onListen);

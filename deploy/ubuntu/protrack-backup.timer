@@ -1,0 +1,11 @@
+[Unit]
+Description=Jadwal backup harian PLN Pro-Track (02:30 UTC)
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=600
+Persistent=true
+Unit=protrack-backup.service
+
+[Install]
+WantedBy=timers.target

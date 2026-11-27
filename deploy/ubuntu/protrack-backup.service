@@ -1,0 +1,11 @@
+[Unit]
+Description=Backup harian database PLN Pro-Track
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/protrack-backup
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
