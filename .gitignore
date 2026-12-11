@@ -10,3 +10,6 @@ dist
 /.vscode
 .vercel
 .env*
+
+# Wrangler
+.wrangler/
